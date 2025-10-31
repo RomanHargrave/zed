@@ -5,7 +5,7 @@ use client::{Client, UserStore};
 use collections::HashSet;
 use gpui::{App, Context, Entity};
 use language_model::{LanguageModelProviderId, LanguageModelRegistry};
-use provider::deepseek::DeepSeekLanguageModelProvider;
+// use provider::deepseek::DeepSeekLanguageModelProvider;
 
 mod api_key;
 pub mod provider;
@@ -130,10 +130,10 @@ fn register_language_model_providers(
         Arc::new(LmStudioLanguageModelProvider::new(client.http_client(), cx)),
         cx,
     );
-    registry.register_provider(
+    /*registry.register_provider(
         Arc::new(DeepSeekLanguageModelProvider::new(client.http_client(), cx)),
         cx,
-    );
+    );*/
     registry.register_provider(
         Arc::new(GoogleLanguageModelProvider::new(client.http_client(), cx)),
         cx,
